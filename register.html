@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tablet-laptop.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <title>Register as Farmer</title>
+</head>
+<body class="animate">
+    <span class="return-home-btn" onclick="history.back()">
+        <i class="fas fa-arrow-left"></i>
+    </span>
+    <div class="login-cont">
+        <h2 class="login-h2">Register as Farmer</h2>
+        <div class="login-form"> 
+            <input type="text" name="name" id="regName" placeholder="Full Name">
+
+            <input type="email" name="email" id="regEmail" class="email" placeholder="Email" autocomplete="on"/>
+
+            <input type="password" name="password" id="regPassword" placeholder="Create Password" />
+        </div>
+        <button id="register-btn" class="login-btn">Register</button>
+        <a href="login.html" class="register-farmer">Back to Login</a>
+    </div>
+
+    <script>
+        document.getElementById("register-btn").addEventListener("click", ()=>{
+    let name = document.getElementById("regName").value.trim();
+    let email = document.getElementById("regEmail").value.trim().toLowerCase();
+    let password = document.getElementById("regPassword").value.trim();
+
+    if (!name || !password || !email) {
+        alert("Fill in all credentials")
+        return false
+    }
+    if (!email.includes("@") || !email.includes(".")) {
+        alert("Email not filled correctly. It must contain '@' and '.'")
+        document.getElementById("regEmail").style.boxShadow = "0 0 5px red"
+        document.getElementById("regEmail").style.border = "1px solid red"
+        return false
+    }
+    let Farmers = JSON.parse(localStorage.getItem("cocoyam_farmers") || "[]")
+    let match = Farmers.find(f => f.email === email )
+    if (match){
+        alert("Farmer already registered. Login instead")
+        return false
+    }
+    Farmers.push({name: name, email: email, password: password, role: "Farmer"})
+    localStorage.setItem("cocoyam_farmers", JSON.stringify(Farmers))
+    alert("Registration succesful, Welcome "+ name)
+    window.location.href = "adminDashboard.html"
+})
+    </script>
+</body>
+</html>

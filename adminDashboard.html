@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin DashBoard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tablet-laptop.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+    <header class="admin-header header-cont">
+        <div class="header">
+            <!--Logo and Title -->
+            <div class="logo-title">
+                <div class="toggleNav" onclick="toggleNav()">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <!-- title -->
+                <div class="title">
+                    <span class="title-h2">Admin Dashboard</span>
+                </div>
+            </div>
+        
+            <!-- Nav for laptop screens -->
+            <nav class="laptop-nav">
+                <ul>
+                    <li class="active"><a href="#" >Dashboard</a></li>
+                    <li><a href="index.html"><i></i>Homepage</a></li>
+                    <li><a href="product.html">Products</a></li>
+                </ul>
+            </nav>
+        
+            <!-- Admin Name -->
+            <div class="user"></div>
+        </div>
+    </header>
+    <!-- Done with header -->
+        
+    <!-- Navbar for mobile screen -->
+    <nav class="mobile-nav hide">
+        <div class="toggleNav2" onclick="toggleNav()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <ul class="ul1">
+            <li class="active"><a href="#"><i class="fas fa-tachometer-alt"></i>DashBoard</a></li>
+            <li><a href="index.html"><i class="fas fa-home"></i>Homepage</a></li>
+            <li><a href="product.html"><i class="fas fa-box-open"></i>Products</a></li>
+        </ul>
+    </nav>
+
+    <!-- Navbar icons for tablet screen -->
+    <nav class="tablet-nav">
+        <div class="toggleNav2" onclick="toggleNav()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <ul class="ul1">
+            <li class="active"><a href="#"><i class="fas fa-tachometer-alt"></i></a></li>
+            <li><a href="product.html"><i class="fas fa-box-open"></i></a></li>
+            <li><a href="index.html"><i class="fas fa-home"></i></a></li>
+        </ul>
+    </nav>
+
+    <div class="body-cont adminD">
+        <div id="status"></div>
+        <div class="upload-status">
+            <!-- Div for farmers to upload products -->
+            <div class="upload-form">
+                <legend>Upload Product</legend>
+
+                <label for="fname">Farmer</label>
+                <input type="text " class="farmer-name" id="farmer-name" />
+
+                <label for="title">Product Name</label>
+                <input type="text" id="product-title" class="product-title" />
+
+                <label for="price">Price</label>
+                <input type="number" id="product-price" class="product-price" placeholder="₦" />
+
+                <label for="description">Product Description</label>
+                <input type="text" id="product-desc" class="product-desc"  />
+                <label for="image">Product Image</label>
+                <input type="file" id="prod-img" accept="image/*" required >
+
+                <img id="preview" />
+                <button id="upload-btn">Upload</button>
+            </div>
+
+            <!-- Div to show pending products -->
+            <div class="pending">
+                <legend>Pending Products</legend>
+                    <div id="displayTable"></div>
+            </div>
+
+            <!-- Div for orders -->
+            <div class="pending">
+                <legend>Customers Orders</legend>
+                    <div id="orderTable"></div>
+            </div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

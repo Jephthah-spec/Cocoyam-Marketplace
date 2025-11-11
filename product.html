@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tablet-laptop.css">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+    <header class="header-cont">
+        <div class="header">
+            <!--Logo and Title -->
+        <div class="logo-title">
+            <div class="toggleNav" onclick="toggleNav()"><i class="fa-solid fa-bars"></i></div>
+            <!-- logo -->
+            <span class="logo">CM</span>
+            <!-- title -->
+            <div class="title">
+                <span class="title-h2">Cocoyam Marketplace</span>
+                <span class="title-p">Buy fresh farm produce directly from farmers</span>
+            </div>
+            
+        </div>
+
+        <!-- Nav for laptop screens -->
+        <nav class="laptop-nav">
+            <ul>
+                <li><a href="index.html">Homepage</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="cart.html" class="cart-num-a">Cart <span class="cart-num"></span></a></li>
+            </ul>
+        </nav>
+
+        <!-- Search bar -->
+        <div class="search-cont">
+            <span class="close-search"><i class="fas fa-arrow-left"></i></span>
+            <input type="text" class="search hidden" id="search-input" placeholder="Search Products...." />
+            <span class="search-img" id="search-img"><i class="fas fa-search"></i></span>
+            
+        </div>
+        </div>
+     </header>
+     <!-- Done with header -->
+
+    <!-- Navbar for mobile screen -->
+    <nav class="mobile-nav hide">
+        <div class="toggleNav2" onclick="toggleNav()">
+            <i class="fa-solid fa-bars"></i>
+            <span class="logo">CM</span>
+        </div>
+        <ul class="ul1">
+            <li><a href="index.html"><i class="fas fa-home"></i><span>Homepage</span></a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i><span>About</span></a></li>
+            <li>
+                <a href="cart.html" class="cart-num-a">
+                    <i class="fas fa-shopping-cart"></i><span>Cart</span> <span class="cart-num"></span></a></li>
+        </ul>
+        <ul class="ul2">
+            <li><a href="register.html"><i class="fas fa-user-plus"></i>Register</a></li>
+            <li><a href="login.html"><i class="fas fa-sign-in-alt"></i><span>Login</span></a></li>
+            
+        </ul>
+    </nav>
+
+    <!-- Navbar icons for tablet screen -->
+    <nav class="tablet-nav">
+        <div class="toggleNav2" onclick="toggleNav()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <ul class="ul1">
+            <li><a href="index.html"><i class="fas fa-home"></i></a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i></a></li>
+            <li>
+                <a href="cart.html" class="cart-num-a">
+                <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-num"></span>
+                </a>
+            </li>
+        </ul>
+        <ul class="ul2">
+            <li><a href="register.html"><i class="fas fa-user-plus"></i></a></li>
+            <li><a href="login.html"><i class="fas fa-sign-in-alt"></i></a></li>
+        </ul>
+    </nav>
+
+    <h1 class="prodh1">AVAILABLE PRODUCTS</h1>
+    <div class="productHome"></div>
+
+    <footer class="footer-cont">
+        <div class="footer">
+            <div class="footer-title">
+                <h2 class="footer-h2">Cocoyam Marketplace</h2>
+
+                <span class="footer-p">An online marketplace where farmers sell their farm produce directly to consumers</span>
+            </div>
+            
+            <div class="footer-links">
+                <span class="footer-h3">Quick Links</span>
+
+                <div class="mobile-links">
+                    <a href="index.html">
+                        <li>
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </li>
+                    </a>
+                    <a href="product.html">
+                        <li>
+                            <i class="fas fa-box-open"></i>
+                            <span>Product</span>
+                        </li>
+                    </a>
+                    <a href="about.html">
+                        <li>
+                            <i class="fas fa-info-circle"></i>
+                            <span>About Us</span>
+                        </li>
+                    </a>
+                    <a href="cart.html">
+                        <li>
+                            <i class="fas fa-shopping-cart"></i><span>Cart</span>
+                        </li>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-contact">
+                <span class="footer-h3">
+                    Contact Us
+                </span>
+                <div class="contact">
+                    <span>
+                        <i class="fas fa-phone"></i>
+                        <span>+2349087654378</span>
+                    </span>
+                    <span>
+                        <i class="fas fa-envelope"></i>
+                        <span>davidpeter@gmail.com</span>
+                    </span>
+                    <span>
+                        <i class="fas fa-location-dot"></i>
+                        <span>123 Lekki phase one, Lagos State</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Cocoyam Marketplace
+        </div>
+    </footer>
+    <script src="product.js"></script>
+</body>
+</html>
